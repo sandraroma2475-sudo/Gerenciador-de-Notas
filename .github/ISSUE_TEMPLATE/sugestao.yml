@@ -1,0 +1,16 @@
+name: Sugestão
+description: Uma ideia para o site ficar mais útil.
+labels: [sugestao]
+body:
+  - type: textarea
+    id: ideia
+    attributes:
+      label: Qual é a ideia
+      description: Que problema ela resolve para quem estuda?
+    validations:
+      required: true
+  - type: textarea
+    id: regra-usp
+    attributes:
+      label: Tem regra da USP envolvida?
+      description: Se sim, de onde vem (resolução, página da unidade, Júpiter). Ajuda a conferir antes de implementar.

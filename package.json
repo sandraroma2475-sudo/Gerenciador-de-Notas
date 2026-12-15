@@ -1,0 +1,28 @@
+{
+  "name": "gerenciador-academico",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Gerenciador Acadêmico (nome provisório): notas, médias, faltas e histórico para estudantes da USP.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "pnpm -r typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "build": "pnpm -r build",
+    "verificar": "pnpm lint && pnpm typecheck && pnpm test && pnpm build"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.0",
+    "@types/node": "^24.19.0",
+    "fast-check": "^4.10.0",
+    "typescript": "^7.0.0",
+    "vitest": "^5.1.0"
+  }
+}

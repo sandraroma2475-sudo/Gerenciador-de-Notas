@@ -1,0 +1,82 @@
+# CI: roda em todo pull request e em cada push na main.
+# Segurança (ver SECURITY.md e docs/adr/0011):
+# - nenhum `pull_request_target`: código de fork nunca roda com segredos;
+# - token do GitHub só com leitura;
+# - ações fixadas pelo SHA do commit (a tag ao lado é só para leitura humana).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  typescript:
+    name: TypeScript (lint, tipos, testes, build)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Instalar dependências (exatamente as do lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint e formatação (Biome)
+        run: pnpm lint
+
+      - name: Checagem de tipos
+        run: pnpm typecheck
+
+      - name: Testes (unitários, propriedades e paridade com a v1)
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build
+
+      - name: Vulnerabilidades conhecidas nas dependências
+        run: pnpm audit --audit-level high
+
+  go:
+    name: Go (formatação, vet, testes, govulncheck)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: stable
+          cache: false
+
+      - name: Formatação (gofmt)
+        run: test -z "$(gofmt -l .)" || { gofmt -l .; echo "Rode gofmt -w ."; exit 1; }
+
+      - name: go vet
+        run: go vet ./...
+
+      - name: Testes (com detector de corrida)
+        run: go test -race -count=1 ./...
+
+      - name: Vulnerabilidades conhecidas (govulncheck)
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...

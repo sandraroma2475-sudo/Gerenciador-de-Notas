@@ -1,0 +1,102 @@
+/*
+ * Tokens da identidade "Caderno" (ver docs/adr/0013-identidade-visual.md).
+ *
+ * Claro: Caderno clássico (papel quadriculado, tinta azul-marinho, marca-texto).
+ * Escuro: Noturno (quadro-negro azul, giz e marca-texto apagado).
+ * Contraste conferido: todo texto passa de 4,5:1 e as bordas de campos, de 3:1.
+ * Use sempre os tokens; nada de cor solta nos componentes.
+ */
+:root {
+  color-scheme: light;
+
+  /* Papel e superfícies */
+  --papel: #f7f3ea;
+  --papel-linha: #e9e2d2;
+  --superficie: #fffdf8;
+  --superficie-2: #f2ede1;
+  --borda: #e4dcc9;
+  --borda-campo: #8c8271;
+  --linha: #ece6d8;
+
+  /* Tinta */
+  --tinta: #1e2a44;
+  --tinta-suave: #5f6370;
+  --caneta: #2f5d8c;
+  --marca: #f2c94c;
+  --marca-suave: #fbf1cc;
+  --postit: #ffe27a;
+  --postit-sombra: #e8cb5e;
+  --postit-tinta: #1e2a44;
+
+  /* Botão principal */
+  --botao-fundo: #1e2a44;
+  --botao-tinta: #fffdf8;
+  --botao-sombra: #f2c94c;
+
+  /* Situação da disciplina */
+  --aprovado-fundo: #e3efe6;
+  --aprovado-tinta: #24563f;
+  --atencao-fundo: #fbefd0;
+  --atencao-tinta: #7a4f00;
+  --reprovado-fundo: #f3e1dc;
+  --reprovado-tinta: #7e3427;
+  --indefinido-fundo: #ece8df;
+  --indefinido-tinta: #4a4f5c;
+
+  --foco: #2f5d8c;
+
+  /* Tipografia */
+  --fonte-titulo: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --fonte-texto: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fonte-mao: "Caveat Variable", "Segoe Print", "Bradley Hand", cursive;
+
+  /* Medidas */
+  --quadradinho: 24px;
+  --raio: 12px;
+  --raio-grande: 16px;
+  --alvo-toque: 48px;
+
+  /* Movimento: curto, só para confirmar uma ação ou mostrar o caminho */
+  --rapido: 150ms;
+  --medio: 350ms;
+  --curva-saida: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --curva-gruda: cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --papel: #18213a;
+    --papel-linha: #22304f;
+    --superficie: #1f2a47;
+    --superficie-2: #263355;
+    --borda: #34426a;
+    --borda-campo: #6f7da3;
+    --linha: #2b385b;
+
+    --tinta: #eef1f6;
+    --tinta-suave: #b6bfd0;
+    --caneta: #8fb3e8;
+    --marca: #6e5a1c;
+    --marca-suave: #3a3420;
+    --postit: #e9d27a;
+    --postit-sombra: #b9a352;
+    --postit-tinta: #1e2a44;
+
+    --botao-fundo: #eef1f6;
+    --botao-tinta: #18213a;
+    --botao-sombra: #f2c94c;
+
+    --aprovado-fundo: #1e3b33;
+    --aprovado-tinta: #9ad8b5;
+    --atencao-fundo: #3d3218;
+    --atencao-tinta: #f2d27a;
+    --reprovado-fundo: #43262a;
+    --reprovado-tinta: #f2a99a;
+    --indefinido-fundo: #2a3450;
+    --indefinido-tinta: #c9d1e3;
+
+    --foco: #8fb3e8;
+  }
+}

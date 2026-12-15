@@ -1,0 +1,32 @@
+# Dependências e saídas de build
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.vite/
+.pnpm-store/
+
+# Segredos: nunca versionar. Use .env.example como modelo.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Binários da API em Go
+apps/api/bin/
+apps/api/tmp/
+
+# Dados pessoais: backups, históricos e exportações não entram no repositório
+*.backup.json
+*-backup*.json
+historico*.pdf
+*.historico.pdf
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.log

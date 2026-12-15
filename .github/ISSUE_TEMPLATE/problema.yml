@@ -1,0 +1,29 @@
+name: Algo deu errado
+description: Uma conta saiu errada, uma tela quebrou, algo não funciona.
+labels: [problema]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigada por avisar! **Não cole notas reais, nome, e-mail, número USP nem prints do seu histórico.**
+        Se o problema for numa conta, use notas inventadas que repitam o erro.
+  - type: textarea
+    id: o-que-aconteceu
+    attributes:
+      label: O que aconteceu
+      description: O que você fez, o que esperava e o que apareceu.
+    validations:
+      required: true
+  - type: textarea
+    id: como-repetir
+    attributes:
+      label: Como repetir
+      placeholder: |
+        1. Criei uma disciplina com média ponderada...
+        2. Lancei P1 = 6 (peso 2)...
+        3. A média apareceu como...
+  - type: input
+    id: aparelho
+    attributes:
+      label: Aparelho e navegador
+      placeholder: "Ex.: Android 15, Chrome"

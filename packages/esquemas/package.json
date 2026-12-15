@@ -1,0 +1,19 @@
+{
+  "name": "@gerenciador/esquemas",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Esquemas de dados (Zod), formato de backup v2 e migração do backup da v1.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@gerenciador/motor-notas": "workspace:*",
+    "zod": "^4.6.0"
+  }
+}

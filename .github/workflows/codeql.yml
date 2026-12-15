@@ -1,0 +1,56 @@
+# Análise estática de segurança (CodeQL) para TypeScript, Go e os próprios workflows.
+name: CodeQL
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 9 * * 1" # segundas, 06:17 em São Paulo
+
+permissions:
+  contents: read
+
+jobs:
+  analisar:
+    name: Analisar (${{ matrix.linguagem }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - linguagem: javascript-typescript
+            modo: none
+          - linguagem: actions
+            modo: none
+          - linguagem: go
+            modo: manual
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        if: matrix.linguagem == 'go'
+        with:
+          go-version: stable
+          cache: false
+
+      - uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        with:
+          languages: ${{ matrix.linguagem }}
+          build-mode: ${{ matrix.modo }}
+          queries: security-extended
+
+      - name: Compilar a API
+        if: matrix.linguagem == 'go'
+        working-directory: apps/api
+        run: go build ./...
+
+      - uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        with:
+          category: /language:${{ matrix.linguagem }}

@@ -1,0 +1,34 @@
+{
+  "name": "@gerenciador/motor-notas",
+  "version": "0.1.0",
+  "description": "Motor de cálculo de médias, nota necessária, ponderada e faltas. Funções puras em TypeScript, sem dependências.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "keywords": [
+    "notas",
+    "media-ponderada",
+    "usp",
+    "calculadora-de-notas"
+  ],
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.build.json"
+  }
+}

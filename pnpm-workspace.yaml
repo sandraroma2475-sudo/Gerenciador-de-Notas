@@ -1,0 +1,11 @@
+packages:
+  - packages/*
+  - apps/web
+
+# Segurança da cadeia de dependências (ver SECURITY.md e docs/adr/0011).
+# Só instala versões publicadas há pelo menos 3 dias: dá tempo de a comunidade
+# detectar pacotes comprometidos antes de chegarem aqui.
+minimumReleaseAge: 4320
+
+# Nenhuma dependência roda script de instalação, a não ser as listadas aqui.
+allowBuilds: {}

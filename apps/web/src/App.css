@@ -1,0 +1,160 @@
+/* Layout da página provisória da Fase 0. Componentes e cores vêm de estilo/. */
+.pagina {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.nome-do-site {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+.conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.abertura {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.titulo-principal {
+  font-size: clamp(2.5rem, 7vw, 4rem);
+  line-height: 1.02;
+}
+
+.chamada {
+  max-width: 34rem;
+  font-size: 1.125rem;
+}
+
+.exemplo {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.exemplo h2 {
+  font-size: 1.5rem;
+}
+
+.avaliacoes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.avaliacao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.25rem;
+  border-bottom: 1px solid var(--linha);
+}
+
+.avaliacao:last-child {
+  border-bottom: 0;
+}
+
+.peso {
+  color: var(--tinta-suave);
+}
+
+.campo-nota .campo {
+  width: 7.5rem;
+  text-align: right;
+}
+
+.acoes {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.acoes .botao:disabled {
+  opacity: 0.55;
+  cursor: default;
+  background-size: 0% 42%;
+}
+
+.detalhes summary {
+  min-height: var(--alvo-toque);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.detalhes ol {
+  margin: 0.25rem 0 0;
+  padding-left: 1.25rem;
+  color: var(--tinta-suave);
+  font-variant-numeric: tabular-nums;
+}
+
+.rodape {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--borda);
+  font-size: 0.875rem;
+  color: var(--tinta-suave);
+}
+
+/* A média "se reescreve" quando muda (a chave do React troca o elemento). */
+.reescreve {
+  display: inline-block;
+  animation: reescreve 300ms var(--curva-saida) both;
+}
+
+@keyframes reescreve {
+  from {
+    opacity: 0.2;
+    transform: translateY(4px);
+  }
+}
+
+/* "Como a média foi calculada": seta própria, porque o summary em flex perde o marcador. */
+.detalhes summary {
+  list-style: none;
+  gap: 0.75rem;
+}
+
+.detalhes summary::-webkit-details-marker {
+  display: none;
+}
+
+.detalhes summary::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform var(--rapido) ease;
+}
+
+.detalhes[open] summary::before {
+  transform: rotate(45deg);
+}
