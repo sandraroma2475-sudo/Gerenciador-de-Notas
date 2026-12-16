@@ -2,6 +2,7 @@
 
 - Status: aceita
 - Data: 2026-12-13
+- Detalhada pelos ADRs 0015 (rotas e dados no app) e 0016 (sincronização)
 
 ## Contexto
 

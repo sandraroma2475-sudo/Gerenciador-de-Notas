@@ -2,6 +2,7 @@
 
 - Status: aceita
 - Data: 2026-12-13
+- Detalhada pelo ADR 0018 (implantação)
 
 ## Contexto
 

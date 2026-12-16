@@ -2,6 +2,7 @@
 
 - Status: aceita
 - Data: 2026-12-13
+- Detalhada pelo ADR 0017 (contas, sessões e e-mail)
 
 ## Contexto
 

@@ -6,7 +6,8 @@ Médias, nota necessária, faltas e histórico para estudantes da USP, pensado
 primeiro para quem está no primeiro ano. As contas são feitas no seu aparelho; a
 conta guarda os dados para você abrir em qualquer lugar.
 
-**Status:** Fase 0 (fundação). Ainda não há site no ar com esta versão.
+**Status:** Fase 0 (fundação) concluída; Fase 1 (MVP) em andamento, no
+[roteiro](docs/fase-1.md). Ainda não há site no ar com esta versão.
 
 ## Princípios
 
@@ -28,6 +29,8 @@ conta guarda os dados para você abrir em qualquer lugar.
 | [`apps/web`](apps/web)                         | Esqueleto do app (React + Vite) usando o motor, já com a identidade visual "Caderno" (claro e escuro).                                                      |
 | [`docs/adr`](docs/adr)                         | Decisões de arquitetura, com motivos e alternativas.                                                                                                        |
 | [`docs/formulas.md`](docs/formulas.md)         | Guia da linguagem de fórmulas.                                                                                                                              |
+| [`docs/fase-1.md`](docs/fase-1.md)             | Roteiro da Fase 1, etapa por etapa.                                                                                                                         |
+| [`docs/implantacao.md`](docs/implantacao.md)   | Contas, serviços e variáveis para colocar o site no ar.                                                                                                     |
 
 ## Rodando no seu computador
 
