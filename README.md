@@ -38,8 +38,12 @@ Requisitos: Node 24 (ou 22.12+), pnpm 12 e Go 1.24+.
 
 ```bash
 pnpm install
-pnpm verificar        # lint, tipos, testes e build (o mesmo que o CI roda)
+pnpm verificar        # lint, cores, tipos, testes e build (o mesmo que o CI roda)
 pnpm --filter @gerenciador/web dev   # app em http://localhost:5173
+
+# Testes de ponta a ponta e de acessibilidade (na primeira vez, baixe o Chromium):
+pnpm --filter @gerenciador/web exec playwright install chromium
+pnpm e2e
 
 cd apps/api && go test ./... && go run ./cmd/api   # API em http://127.0.0.1:8080/api/saude
 ```

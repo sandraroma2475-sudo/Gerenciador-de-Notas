@@ -1,0 +1,127 @@
+.pagina {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.faixa {
+  width: 100%;
+  max-width: 75rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.topo .faixa {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.5rem;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: var(--alvo-toque);
+  color: var(--tinta);
+  text-decoration: none;
+}
+
+.nome {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+.navegacao {
+  display: none;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+}
+
+.linkNav {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--alvo-toque);
+  color: var(--tinta);
+  font-weight: 600;
+  text-decoration: none;
+  background: linear-gradient(var(--caneta), var(--caneta)) no-repeat 0 80% / 0% 2px;
+  transition: background-size var(--medio) ease;
+}
+
+.linkNav:hover,
+.linkNav:focus-visible,
+.linkNav[aria-current="page"] {
+  background-size: 100% 2px;
+}
+
+.compacta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.botaoMenu {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--alvo-toque);
+  height: var(--alvo-toque);
+  border: 1.5px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--superficie);
+  cursor: pointer;
+}
+
+.conteudo {
+  flex: 1;
+}
+
+.rodape {
+  margin-top: 3rem;
+  border-top: 1px solid var(--borda);
+  font-size: 0.9375rem;
+  color: var(--tinta-suave);
+}
+
+.rodape .faixa {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-top: 1.5rem;
+  padding-bottom: 2.5rem;
+}
+
+.linksRodape {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.linksRodape a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--alvo-toque);
+}
+
+@media (max-width: 24.99rem) {
+  .nome {
+    display: none;
+  }
+}
+
+@media (min-width: 56rem) {
+  .navegacao {
+    display: flex;
+  }
+
+  .compacta {
+    display: none;
+  }
+}

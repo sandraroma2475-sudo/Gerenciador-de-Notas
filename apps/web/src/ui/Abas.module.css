@@ -1,0 +1,31 @@
+.lista {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--borda);
+  scrollbar-width: none;
+}
+
+.aba {
+  flex-shrink: 0;
+  min-height: var(--alvo-toque);
+  padding: 0 0.875rem;
+  border: 0;
+  background: transparent;
+  color: var(--tinta-suave);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.aba[data-state="active"] {
+  color: var(--tinta);
+  background: linear-gradient(var(--marca), var(--marca)) no-repeat 50% 100% / calc(100% - 1rem) 4px;
+}
+
+.painel {
+  padding-top: 1rem;
+}
+
+.painel:focus-visible {
+  outline-offset: 6px;
+}

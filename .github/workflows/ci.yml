@@ -37,7 +37,7 @@ jobs:
       - name: Instalar dependências (exatamente as do lockfile)
         run: pnpm install --frozen-lockfile
 
-      - name: Lint e formatação (Biome)
+      - name: Lint, formatação (Biome) e cores fora dos tokens
         run: pnpm lint
 
       - name: Checagem de tipos
@@ -51,6 +51,39 @@ jobs:
 
       - name: Vulnerabilidades conhecidas nas dependências
         run: pnpm audit --audit-level high
+
+  ponta-a-ponta:
+    name: Ponta a ponta (Playwright e acessibilidade)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Instalar dependências (exatamente as do lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Instalar o Chromium do Playwright
+        run: pnpm --filter @gerenciador/web exec playwright install --with-deps chromium
+
+      - name: Testes de ponta a ponta e de acessibilidade (axe, claro e escuro)
+        run: pnpm e2e
+
+      - name: Guardar o relatório se algo falhar
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: relatorio-playwright
+          path: apps/web/playwright-report/
+          retention-days: 7
 
   go:
     name: Go (formatação, vet, testes, govulncheck)

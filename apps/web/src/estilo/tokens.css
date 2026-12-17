@@ -45,6 +45,10 @@
 
   --foco: #2f5d8c;
 
+  /* Véu atrás de janelas e sombra de superfícies flutuantes */
+  --veu: rgb(30 42 68 / 0.45);
+  --sombra-flutuante: 0 8px 24px rgb(30 42 68 / 0.16);
+
   /* Tipografia */
   --fonte-titulo: "Fraunces Variable", Georgia, "Times New Roman", serif;
   --fonte-texto: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -98,5 +102,8 @@
     --indefinido-tinta: #c9d1e3;
 
     --foco: #8fb3e8;
+
+    --veu: rgb(5 8 16 / 0.62);
+    --sombra-flutuante: 0 8px 24px rgb(0 0 0 / 0.45);
   }
 }

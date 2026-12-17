@@ -1,0 +1,104 @@
+/* Botões do Caderno (ADR 0013): folha que levanta, marca-texto que passa. */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--alvo-toque);
+  padding: 0 1.5rem;
+  border: 0;
+  border-radius: var(--raio);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.botao:disabled,
+.botao[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.compacto {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  font-size: 0.9375rem;
+}
+
+.grande {
+  min-height: 3.25rem;
+  padding: 0 1.75rem;
+  font-size: 1.0625rem;
+}
+
+.larguraTotal {
+  width: 100%;
+}
+
+/* Folha que levanta: sobe um pouco e ganha a sombra amarela; ao clicar, afunda. */
+.principal {
+  background: var(--botao-fundo);
+  color: var(--botao-tinta);
+  transition:
+    transform var(--rapido) ease,
+    box-shadow var(--rapido) ease;
+}
+
+.principal:focus-visible,
+.principal:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 0 var(--botao-sombra);
+}
+
+.principal:not(:disabled):active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--botao-sombra);
+}
+
+/* Marca-texto que passa: o amarelo corre por baixo do texto. */
+.secundario {
+  padding: 0 0.375rem;
+  color: var(--tinta);
+  background: linear-gradient(var(--marca), var(--marca)) no-repeat 0 88% / 0% 42%;
+  background-color: transparent;
+  transition: background-size var(--medio) ease;
+}
+
+.secundario:focus-visible,
+.secundario:not(:disabled):hover {
+  background-size: 100% 42%;
+}
+
+/* Contorno de caneta: ações de apoio em cartões e janelas. */
+.contorno {
+  background: var(--superficie);
+  color: var(--tinta);
+  border: 1.5px solid var(--tinta);
+  transition: background-color var(--rapido) ease;
+}
+
+.contorno:focus-visible,
+.contorno:not(:disabled):hover {
+  background: var(--marca-suave);
+}
+
+/* Ações que apagam algo: vermelho só na tinta, nunca gritando. */
+.perigo {
+  background: var(--superficie);
+  color: var(--reprovado-tinta);
+  border: 1.5px solid var(--reprovado-tinta);
+  transition: background-color var(--rapido) ease;
+}
+
+.perigo:focus-visible,
+.perigo:not(:disabled):hover {
+  background: var(--reprovado-fundo);
+}
+
+.icone {
+  display: inline-flex;
+  flex-shrink: 0;
+}

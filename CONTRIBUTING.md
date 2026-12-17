@@ -32,6 +32,7 @@ cd apps/api && go test ./...   # o CI também roda com -race (no Windows, -race 
   contraste conferido no claro e no escuro; animação só dentro das regras do
   ADR 0013 (curta, com propósito e desligada por "reduzir movimento").
 - Formatação e lint pelo Biome (`pnpm format`) e `gofmt` no Go.
+- Mudou tela? Rode também `pnpm e2e` (Playwright com axe, nos modos claro e escuro).
 
 ## Dados pessoais
 

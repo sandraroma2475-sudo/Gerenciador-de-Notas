@@ -1,0 +1,57 @@
+.raiz {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: var(--alvo-toque);
+  touch-action: none;
+  user-select: none;
+}
+
+.trilho {
+  position: relative;
+  flex-grow: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--borda);
+}
+
+.faixa {
+  position: absolute;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--tinta);
+}
+
+.marcador {
+  position: relative;
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid var(--tinta);
+  border-radius: 50%;
+  background: var(--superficie);
+  box-shadow: 0 2px 0 var(--marca);
+  cursor: grab;
+  transition: transform var(--rapido) ease;
+}
+
+/* Área de toque maior que o desenho (44 px). */
+.marcador::after {
+  content: "";
+  position: absolute;
+  inset: -0.75rem;
+}
+
+.marcador:hover,
+.marcador:focus-visible {
+  transform: scale(1.12);
+}
+
+.marcador:active {
+  cursor: grabbing;
+}
+
+.raiz[data-disabled] {
+  opacity: 0.55;
+}

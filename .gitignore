@@ -6,6 +6,10 @@ coverage/
 .vite/
 .pnpm-store/
 
+# Relatórios dos testes de ponta a ponta (Playwright)
+playwright-report/
+test-results/
+
 # Segredos: nunca versionar. Use .env.example como modelo.
 .env
 .env.*

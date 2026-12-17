@@ -1,0 +1,137 @@
+/*
+ * Moldura do app: navegação inferior no celular (perto do polegar) e coluna
+ * lateral no computador. Uma navegação só, posicionada pelo CSS.
+ */
+:global(:root:has([data-navegacao-inferior])) {
+  --folga-inferior: 4.75rem;
+}
+
+.app {
+  min-height: 100vh;
+}
+
+.navegacao {
+  position: fixed;
+  z-index: 30;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid var(--borda);
+  background: var(--superficie);
+}
+
+.marca {
+  display: none;
+}
+
+.itens {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-height: 4rem;
+  color: var(--tinta-suave);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.item[aria-current="page"] {
+  color: var(--tinta);
+}
+
+.item[aria-current="page"] .rotulo {
+  background: linear-gradient(transparent 58%, var(--marca) 58%, var(--marca) 92%, transparent 92%);
+}
+
+.area {
+  padding: 1rem 1.25rem calc(var(--folga-inferior) + 1.5rem);
+}
+
+.previa {
+  max-width: 48rem;
+  margin: 0 auto 1rem;
+  padding: 0.5rem 0.875rem;
+  border: 1.5px dashed var(--caneta);
+  border-radius: var(--raio);
+  font-size: 0.875rem;
+}
+
+.conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 48rem;
+  margin: 0 auto;
+}
+
+.conteudo h1 {
+  font-size: clamp(2rem, 6vw, 2.5rem);
+}
+
+@media (min-width: 56rem) {
+  :global(:root:has([data-navegacao-inferior])) {
+    --folga-inferior: 0px;
+  }
+
+  .app {
+    display: grid;
+    grid-template-columns: 15rem 1fr;
+  }
+
+  .navegacao {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    padding: 1.25rem 0.75rem;
+    border-top: 0;
+    border-right: 1px solid var(--borda);
+  }
+
+  .marca {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin: 0 0.5rem 1.5rem;
+    color: var(--tinta);
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    font-size: 1.125rem;
+    text-decoration: none;
+  }
+
+  .itens {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .item {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 0.75rem;
+    min-height: var(--alvo-toque);
+    padding: 0 0.75rem;
+    border-radius: var(--raio);
+    font-size: 1rem;
+  }
+
+  .item:hover {
+    background: var(--superficie-2);
+  }
+
+  .area {
+    padding: 2rem 2.5rem 3rem;
+  }
+}
