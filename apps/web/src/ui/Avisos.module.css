@@ -1,0 +1,84 @@
+/* Avisos curtos ("Disciplina apagada. Desfazer"), presos acima da navegação. */
+.vitrine {
+  position: fixed;
+  z-index: 50;
+  left: 50%;
+  bottom: calc(1rem + var(--folga-inferior, 0px) + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: min(26rem, calc(100vw - 2rem));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform: translateX(-50%);
+  outline: none;
+}
+
+.aviso {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
+  border-radius: var(--raio);
+  background: var(--botao-fundo);
+  color: var(--botao-tinta);
+  box-shadow: var(--sombra-flutuante);
+}
+
+.aviso[data-state="open"] {
+  animation: gruda 380ms var(--curva-gruda) both;
+}
+
+.aviso[data-state="closed"] {
+  animation: some 150ms ease both;
+}
+
+.aviso[data-swipe="move"] {
+  transform: translateY(var(--radix-toast-swipe-move-y));
+}
+
+.texto {
+  flex: 1;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.acao {
+  min-height: var(--alvo-toque);
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.fechar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--alvo-toque);
+  height: var(--alvo-toque);
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+@keyframes gruda {
+  from {
+    opacity: 0;
+    transform: translateY(16px) rotate(-1.5deg);
+  }
+}
+
+@keyframes some {
+  to {
+    opacity: 0;
+  }
+}

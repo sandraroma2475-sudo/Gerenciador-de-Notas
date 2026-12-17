@@ -1,0 +1,27 @@
+.emBreve {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem;
+  text-align: center;
+}
+
+.emBreve h1 {
+  font-size: clamp(2.25rem, 6vw, 3rem);
+}
+
+.texto {
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 0.5rem;
+}

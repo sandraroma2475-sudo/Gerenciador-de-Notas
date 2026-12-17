@@ -1,0 +1,76 @@
+/* Celular de exemplo da página inicial, com a P2 ajustável. */
+.figura {
+  width: min(22rem, 100%);
+  margin: 0;
+}
+
+.celular {
+  padding: 0.625rem;
+  border-radius: 2.75rem;
+  background: var(--botao-fundo);
+}
+
+.tela {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  padding: 1.5rem 1.25rem 1.25rem;
+  border-radius: 2.25rem;
+  background: var(--superficie);
+}
+
+.disciplina {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: 1.375rem;
+  line-height: 1.15;
+}
+
+.quadro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.875rem 1rem;
+  border-radius: 14px;
+  background: var(--papel);
+}
+
+.avaliacoes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+}
+
+.avaliacoes li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--linha);
+}
+
+.peso {
+  color: var(--tinta-suave);
+}
+
+.controle {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: 0.5rem 0.75rem 0.25rem;
+  border-radius: 12px;
+  background: var(--marca-suave);
+}
+
+.linhaDaP2 {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9375rem;
+}
+
+.legenda {
+  margin-top: 0.75rem;
+  text-align: center;
+}

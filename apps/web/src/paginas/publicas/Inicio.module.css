@@ -1,0 +1,214 @@
+.faixa {
+  width: 100%;
+  max-width: 75rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.abertura {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3rem;
+  padding-top: 2rem;
+  padding-bottom: 4.5rem;
+}
+
+.textoDeAbertura {
+  flex: 1 1 26rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.titulo {
+  font-size: clamp(2.6rem, 7vw, 4.4rem);
+  line-height: 1.02;
+}
+
+.chamada {
+  max-width: 34rem;
+  font-size: 1.1875rem;
+  line-height: 1.55;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+.letrasMiudas {
+  font-size: 0.9375rem;
+  color: var(--tinta-suave);
+}
+
+.lugarDaDemonstracao {
+  flex: 0 1 22rem;
+  min-width: 17rem;
+  display: flex;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.secao {
+  padding-top: 1.5rem;
+  padding-bottom: 4rem;
+}
+
+.cabecalhoDaSecao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.tituloDaSecao {
+  font-size: clamp(2rem, 4.5vw, 2.6rem);
+}
+
+.passos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.numeroDoPasso {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.tituloDoPasso {
+  margin-bottom: 0.5rem;
+  font-family: var(--fonte-texto);
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.recursos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recurso {
+  display: flex;
+  gap: 0.875rem;
+  padding: 1.125rem;
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  background: var(--superficie);
+}
+
+.iconeDoRecurso {
+  flex-shrink: 0;
+  color: var(--caneta);
+}
+
+.tituloDoRecurso {
+  font-family: var(--fonte-texto);
+  font-weight: 700;
+  font-size: 1.0625rem;
+}
+
+.textoDoRecurso {
+  margin-top: 0.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--tinta-suave);
+}
+
+.emBreve {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--marca-suave);
+  color: var(--tinta);
+  font-size: 0.75rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.dados {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.combinado {
+  flex: 0 1 23rem;
+  min-width: 16rem;
+}
+
+.combinado ul {
+  margin: 0.75rem 0 0;
+  padding-left: 1.25rem;
+  line-height: 1.6;
+}
+
+.tituloDoCombinado {
+  font-family: var(--fonte-mao);
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.textoDosDados {
+  flex: 1 1 24rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.textoDosDados p {
+  max-width: 38rem;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.final {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.125rem;
+  padding: 3rem 1.5rem;
+  border-radius: 20px;
+  background: var(--botao-fundo);
+  color: var(--botao-tinta);
+  text-align: center;
+}
+
+.final .tituloDaSecao {
+  color: inherit;
+}
+
+.botaoClaro {
+  background: var(--marca);
+  color: var(--tinta);
+}
+
+/* No escuro, um bloco claro ofuscaria: vira uma folha mais escura com borda. */
+@media (prefers-color-scheme: dark) {
+  .final {
+    border: 1px solid var(--borda);
+    background: var(--superficie-2);
+    color: var(--tinta);
+  }
+}

@@ -1,0 +1,17 @@
+.cartao {
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-grande);
+  padding: 1.5rem;
+  background: var(--superficie);
+}
+
+.levanta {
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.levanta:hover {
+  transform: translateY(-3px) rotate(-0.4deg);
+  box-shadow: 0 6px 0 var(--borda);
+}

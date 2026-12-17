@@ -10,13 +10,14 @@
     "node": ">=22.12"
   },
   "scripts": {
-    "lint": "biome check .",
+    "lint": "biome check . && node scripts/conferir-cores.mjs",
     "format": "biome check --write .",
     "typecheck": "pnpm -r typecheck",
     "test": "vitest run",
     "test:watch": "vitest",
     "build": "pnpm -r build",
-    "verificar": "pnpm lint && pnpm typecheck && pnpm test && pnpm build"
+    "verificar": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "e2e": "pnpm --filter @gerenciador/web e2e"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.0",
