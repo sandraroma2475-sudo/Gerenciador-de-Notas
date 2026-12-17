@@ -1,0 +1,78 @@
+/*
+ * O campo vive na linha da avaliação (uma grade de 3 colunas: nome, nota e
+ * menu). Ele some como caixa (`display: contents`) para a mensagem de erro ou
+ * de ponto extra ocupar a linha de baixo inteira, sem espremer o nome.
+ */
+.nota {
+  display: contents;
+}
+
+.linha {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.caixa {
+  position: relative;
+  display: inline-flex;
+}
+
+.campo {
+  width: 4.75rem;
+  min-height: var(--alvo-toque);
+  padding: 0 0.5rem 0 1.5rem;
+  border: 1.5px solid var(--borda-campo);
+  border-radius: 10px;
+  background: var(--superficie);
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.campo::placeholder {
+  color: var(--tinta-suave);
+}
+
+.campo[aria-invalid="true"] {
+  border-color: var(--reprovado-tinta);
+}
+
+.maximo {
+  font-size: 0.875rem;
+  color: var(--tinta-suave);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Visto dentro do campo, à esquerda: a linha não muda de tamanho quando ele aparece. */
+.salvo {
+  position: absolute;
+  top: 50%;
+  left: 0.375rem;
+  display: inline-flex;
+  color: var(--aprovado-tinta);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.erro,
+.aviso {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  font-size: 0.8125rem;
+  text-align: right;
+}
+
+.erro {
+  font-weight: 600;
+  color: var(--reprovado-tinta);
+}
+
+.aviso {
+  color: var(--tinta-suave);
+}

@@ -1,0 +1,63 @@
+.voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  align-self: flex-start;
+  min-height: var(--alvo-toque);
+  color: var(--caneta);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.voltar:hover,
+.voltar:focus-visible {
+  text-decoration: underline wavy;
+}
+
+.cabecalho {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: -0.75rem;
+}
+
+.titulos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+.titulo {
+  overflow-wrap: anywhere;
+}
+
+.detalhes {
+  color: var(--tinta-suave);
+}
+
+.resumo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.linhaDoResumo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.semMedia {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: 3rem;
+  line-height: 1.05;
+}
+
+.explicacao {
+  color: var(--tinta-suave);
+}

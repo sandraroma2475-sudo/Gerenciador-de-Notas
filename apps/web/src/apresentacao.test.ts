@@ -1,6 +1,15 @@
 import { calcularNotaNecessaria, type DisciplinaCalculo } from '@gerenciador/motor-notas';
 import { describe, expect, it } from 'vitest';
-import { formatarMedia, lerNotaDigitada, textoDaSituacao, textoNotaNecessaria } from './apresentacao.ts';
+import {
+  detalhesDaAvaliacao,
+  formatarMedia,
+  lerNotaDigitada,
+  textoDaSituacao,
+  textoDasSemNota,
+  textoDoMotivo,
+  textoDosCreditos,
+  textoNotaNecessaria,
+} from './apresentacao.ts';
 
 describe('lerNotaDigitada', () => {
   it.each([
@@ -91,5 +100,46 @@ describe('textoNotaNecessaria', () => {
 
   it('sem nenhuma nota ainda dá para calcular (a P2 sozinha decide)', () => {
     expect(texto(disciplina(null, null))).toBe('Para fechar com 5, a P2 precisa de 5,00.');
+  });
+});
+
+describe('textos das telas do app', () => {
+  it('créditos-aula e créditos-trabalho, no singular e no plural', () => {
+    expect(textoDosCreditos({ aula: 4, trabalho: 0 })).toBe('4 créditos-aula');
+    expect(textoDosCreditos({ aula: 1, trabalho: 1 })).toBe('1 crédito-aula e 1 crédito-trabalho');
+    expect(textoDosCreditos({ aula: 0, trabalho: 2 })).toBe('2 créditos-trabalho');
+    expect(textoDosCreditos({ aula: 0, trabalho: 0 })).toBe('Sem créditos');
+  });
+
+  it('todo motivo de "sem média" tem um texto que aponta o próximo passo', () => {
+    const motivos = [
+      'sem_avaliacoes_com_nota',
+      'soma_dos_pesos_zero',
+      'erro_na_formula',
+      'sem_componentes',
+      'componentes_incompletos',
+      'gerais_sem_nota',
+      'criterio_invalido',
+      undefined,
+    ] as const;
+    for (const motivo of motivos) expect(textoDoMotivo(motivo)).toMatch(/\.$/);
+    expect(textoDoMotivo('erro_na_formula', 'Falta fechar parêntese.')).toBe(
+      'A fórmula tem um problema: Falta fechar parêntese.',
+    );
+  });
+
+  it('conta as avaliações sem nota', () => {
+    expect(textoDasSemNota(0, 0)).toBe('Nenhuma avaliação ainda');
+    expect(textoDasSemNota(0, 3)).toBe('Todas as notas lançadas');
+    expect(textoDasSemNota(1, 3)).toBe('1 avaliação sem nota');
+    expect(textoDasSemNota(2, 3)).toBe('2 avaliações sem nota');
+  });
+
+  it('detalhes da avaliação mostram "vale" só quando foge da escala', () => {
+    expect(detalhesDaAvaliacao({ tipo: 'Prova', peso: 3 }, 10)).toBe('Prova · peso 3');
+    expect(detalhesDaAvaliacao({ tipo: 'Lista', peso: 0.5, notaMaxima: 10 }, 10)).toBe('Lista · peso 0,5');
+    expect(detalhesDaAvaliacao({ tipo: 'Relatório', peso: 1, notaMaxima: 20 }, 10)).toBe(
+      'Relatório · peso 1 · vale 20',
+    );
   });
 });

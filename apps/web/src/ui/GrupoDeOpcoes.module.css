@@ -1,0 +1,101 @@
+.grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legenda {
+  padding: 0;
+  margin-bottom: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.dica {
+  margin-top: -0.25rem;
+  font-size: 0.875rem;
+  color: var(--tinta-suave);
+}
+
+.opcoes {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.pilulas {
+  flex-wrap: wrap;
+}
+
+.cartoes {
+  flex-direction: column;
+}
+
+.opcao {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  min-height: var(--alvo-toque);
+  padding: 0.75rem 0.875rem;
+  border: 1.5px solid var(--borda-campo);
+  border-radius: var(--raio);
+  background: var(--superficie);
+  cursor: pointer;
+  transition: background-color var(--rapido) ease;
+}
+
+.pilulas .opcao {
+  align-items: center;
+  padding: 0 0.875rem;
+  border-radius: 999px;
+}
+
+.opcao:hover {
+  background: var(--superficie-2);
+}
+
+/* Escolhida: borda de caneta mais grossa e fundo de marca-texto (não só a cor). */
+.opcao:has(.radio:checked) {
+  border-color: var(--tinta);
+  box-shadow: inset 0 0 0 1px var(--tinta);
+  background: var(--marca-suave);
+}
+
+.opcao:has(.radio:focus-visible) {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+.radio {
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0.1rem 0 0;
+  accent-color: var(--tinta);
+}
+
+.pilulas .radio {
+  margin: 0;
+}
+
+.radio:focus-visible {
+  outline: none;
+}
+
+.texto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.rotuloDaOpcao {
+  font-weight: 600;
+}
+
+.descricao {
+  font-size: 0.875rem;
+  color: var(--tinta-suave);
+}

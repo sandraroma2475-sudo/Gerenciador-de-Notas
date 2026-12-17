@@ -1,0 +1,42 @@
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.escolha {
+  min-width: min(100%, 15rem);
+}
+
+.resumo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.semMedia {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+
+.explicacao {
+  font-size: 0.9375rem;
+  color: var(--tinta-suave);
+}
+
+.secao {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cabecalhoDaSecao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}

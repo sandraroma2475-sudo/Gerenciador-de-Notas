@@ -1,0 +1,118 @@
+.editor,
+.regras,
+.formula {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.subcampos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  margin-left: 0.5rem;
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--borda);
+}
+
+.grupoDeCaixas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legenda {
+  padding: 0;
+  margin-bottom: 0.25rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.pesos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 0.75rem;
+}
+
+.ajuda {
+  font-size: 0.875rem;
+  color: var(--tinta-suave);
+}
+
+.codigo {
+  font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 0.9375rem;
+}
+
+.ok {
+  margin-top: -0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--aprovado-tinta);
+}
+
+.bloco {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.subtitulo {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.fichas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+/* Ficha de um valor: clicar escreve o nome na fórmula. */
+.ficha {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 1.5px solid var(--borda-campo);
+  border-radius: 999px;
+  background: var(--superficie);
+  cursor: pointer;
+}
+
+.ficha:hover {
+  background: var(--marca-suave);
+}
+
+.ficha code {
+  font-weight: 700;
+}
+
+.valor {
+  font-size: 0.8125rem;
+  color: var(--tinta-suave);
+}
+
+.funcoes summary {
+  min-height: var(--alvo-toque);
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.funcoes ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 1rem;
+  margin: 0.25rem 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}

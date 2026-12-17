@@ -17,6 +17,22 @@
   cursor: pointer;
 }
 
+.marca {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-left: 0.375rem;
+  border-radius: 50%;
+  background: var(--caneta);
+  vertical-align: 0.15em;
+}
+
+.aba:focus-visible {
+  /* Por dentro da aba: a lista rola na horizontal e cortaria o contorno de fora. */
+  outline-offset: -3px;
+  border-radius: var(--raio);
+}
+
 .aba[data-state="active"] {
   color: var(--tinta);
   background: linear-gradient(var(--marca), var(--marca)) no-repeat 50% 100% / calc(100% - 1rem) 4px;
@@ -24,6 +40,11 @@
 
 .painel {
   padding-top: 1rem;
+}
+
+/* Com `manterMontadas`, as abas escondidas continuam no DOM, mas fora da tela e do teclado. */
+.painel[data-state="inactive"] {
+  display: none;
 }
 
 .painel:focus-visible {

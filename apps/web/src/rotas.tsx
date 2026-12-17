@@ -1,7 +1,8 @@
 import { createRootRoute, createRoute, createRouter, lazyRouteComponent } from '@tanstack/react-router';
-import { LayoutApp } from './layouts/LayoutApp.tsx';
 import { LayoutPublico } from './layouts/LayoutPublico.tsx';
 import { Raiz } from './layouts/Raiz.tsx';
+import { type AbaDaDisciplina, lerAba } from './paginas/app/disciplina/abas.ts';
+import { ErroNaPagina } from './paginas/ErroNaPagina.tsx';
 import { NaoEncontrada } from './paginas/NaoEncontrada.tsx';
 import { Inicio } from './paginas/publicas/Inicio.tsx';
 import { Carregando } from './ui/index.ts';
@@ -60,19 +61,43 @@ const demonstracao = createRoute({
   component: lazyRouteComponent(() => import('./paginas/publicas/EmBreve.tsx'), 'Demonstracao'),
 });
 
-// App, com a navegação inferior (celular) ou lateral (computador).
-const app = createRoute({ getParentRoute: () => raiz, path: '/app', component: LayoutApp });
+// App, com a navegação inferior (celular) ou lateral (computador). Fica fora do
+// pacote principal: quem só visita a página inicial não baixa o banco local.
+const app = createRoute({
+  getParentRoute: () => raiz,
+  path: '/app',
+  component: lazyRouteComponent(() => import('./layouts/LayoutApp.tsx'), 'LayoutApp'),
+});
+
+/** Lê um parâmetro de texto da URL; qualquer outra coisa vira ausente. */
+function texto(valor: unknown): string | undefined {
+  return typeof valor === 'string' && valor.length > 0 && valor.length <= 64 ? valor : undefined;
+}
 
 const inicioDoApp = createRoute({
   getParentRoute: () => app,
   path: '/',
-  component: lazyRouteComponent(() => import('./paginas/app/PaginasDoApp.tsx'), 'InicioDoApp'),
+  validateSearch: (busca: Record<string, unknown>): { semestre?: string } => {
+    const semestre = texto(busca.semestre);
+    return semestre ? { semestre } : {};
+  },
+  component: lazyRouteComponent(() => import('./paginas/app/InicioDoApp.tsx'), 'InicioDoApp'),
 });
 
 const disciplinas = createRoute({
   getParentRoute: () => app,
   path: '/disciplinas',
-  component: lazyRouteComponent(() => import('./paginas/app/PaginasDoApp.tsx'), 'Disciplinas'),
+  component: lazyRouteComponent(() => import('./paginas/app/Disciplinas.tsx'), 'Disciplinas'),
+});
+
+const disciplina = createRoute({
+  getParentRoute: () => app,
+  path: '/disciplinas/$disciplinaId',
+  validateSearch: (busca: Record<string, unknown>): { aba?: AbaDaDisciplina } => {
+    const aba = lerAba(busca.aba);
+    return aba ? { aba } : {};
+  },
+  component: lazyRouteComponent(() => import('./paginas/app/disciplina/Disciplina.tsx'), 'Disciplina'),
 });
 
 const simular = createRoute({
@@ -89,7 +114,7 @@ const mais = createRoute({
 
 const arvoreDeRotas = raiz.addChildren([
   publico.addChildren([inicio, comoTratamosSeusDados, criadora, termos, privacidade, entrar, criarConta, demonstracao]),
-  app.addChildren([inicioDoApp, disciplinas, simular, mais]),
+  app.addChildren([inicioDoApp, disciplinas, disciplina, simular, mais]),
 ]);
 
 export const roteador = createRouter({
@@ -97,6 +122,7 @@ export const roteador = createRouter({
   defaultPreload: 'intent',
   scrollRestoration: true,
   defaultPendingComponent: () => <Carregando />,
+  defaultErrorComponent: ErroNaPagina,
 });
 
 declare module '@tanstack/react-router' {

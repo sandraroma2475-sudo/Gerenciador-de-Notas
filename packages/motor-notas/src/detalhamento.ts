@@ -14,7 +14,9 @@ export function descreverPasso(passo: Passo): string {
     case 'faltante':
       return passo.comoZero ? `${passo.nome}: sem nota, conta como 0` : `${passo.nome}: sem nota, fica fora do cálculo`;
     case 'descarte':
-      return `${passo.nome} (${n(passo.nota)}/${n(passo.notaMaxima)}) descartada: ${passo.ordem}ª das ${passo.quantidade} menores notas`;
+      return passo.quantidade === 1
+        ? `${passo.nome} (${n(passo.nota)}/${n(passo.notaMaxima)}) descartada: é a menor nota`
+        : `${passo.nome} (${n(passo.nota)}/${n(passo.notaMaxima)}) descartada: ${passo.ordem}ª das ${passo.quantidade} menores notas`;
     case 'contribuicao':
       return `${passo.nome}: (${n(passo.nota)}/${n(passo.notaMaxima)}) × (${n(passo.peso)}/${n(passo.somaPesos)}) = ${n(passo.contribuicao)}`;
     case 'mediaDoTipo':
@@ -27,7 +29,7 @@ export function descreverPasso(passo: Passo): string {
     case 'componente':
       return `${passo.nome} (${n(passo.creditos)} créditos): ${passo.media === null ? 'ainda sem média' : n(passo.media)}`;
     case 'parte':
-      return `${passo.parte === 'componentes' ? 'Componentes' : 'Avaliações gerais'} (peso ${n(passo.peso)}): ${
+      return `${passo.parte === 'componentes' ? 'Partes' : 'Avaliações gerais'} (peso ${n(passo.peso)}): ${
         passo.media === null ? 'ainda sem média' : n(passo.media)
       }`;
     case 'resultado':

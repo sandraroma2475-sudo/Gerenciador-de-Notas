@@ -4,32 +4,9 @@ import { Cartao, EstadoVazio } from '../../ui/index.ts';
 import { useTitulo } from '../../utilidades/titulo.ts';
 
 /*
- * Telas provisórias da Etapa 1.1: a casca do app com navegação. O conteúdo de
- * verdade (disciplinas, simulador, cenários) chega na Etapa 1.2.
+ * Telas ainda provisórias: o simulador e os cenários chegam na Etapa 1.2b; o
+ * "Mais" ganha backup e configurações nas próximas etapas.
  */
-
-export function InicioDoApp() {
-  useTitulo('Início');
-  return (
-    <>
-      <h1>Seu semestre</h1>
-      <EstadoVazio
-        titulo="Nenhuma disciplina ainda"
-        texto="Logo dá para criar disciplinas, copiar o critério de cada professor e simular as notas."
-      />
-    </>
-  );
-}
-
-export function Disciplinas() {
-  useTitulo('Disciplinas');
-  return (
-    <>
-      <h1>Disciplinas</h1>
-      <EstadoVazio titulo="Nada por aqui ainda" texto="As disciplinas de cada semestre vão aparecer nesta tela." />
-    </>
-  );
-}
 
 export function Simular() {
   useTitulo('Simular');

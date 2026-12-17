@@ -1,0 +1,23 @@
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--alvo-toque);
+  height: var(--alvo-toque);
+  padding: 0;
+  border: 0;
+  border-radius: var(--raio);
+  background: transparent;
+  color: var(--tinta);
+  cursor: pointer;
+}
+
+.botao:hover,
+.botao[data-state="open"] {
+  background: var(--superficie-2);
+}
+
+.icone {
+  display: inline-flex;
+}
