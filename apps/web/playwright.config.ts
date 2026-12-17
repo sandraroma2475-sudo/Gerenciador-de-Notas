@@ -25,7 +25,9 @@ export default defineConfig({
     { name: 'computador', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } } },
   ],
   webServer: {
-    command: 'pnpm exec vite build && pnpm exec vite preview --port 4173 --strictPort',
+    // --host fixo: no Linux do CI, "localhost" pode virar só IPv6 (::1) e o 127.0.0.1 nunca responde.
+    command: 'pnpm exec vite build && pnpm exec vite preview --host 127.0.0.1 --port 4173 --strictPort',
+    stdout: 'pipe',
     url: 'http://127.0.0.1:4173',
     reuseExistingServer: !noCI,
     timeout: 120_000,
