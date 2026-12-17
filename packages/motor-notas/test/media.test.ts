@@ -356,10 +356,27 @@ describe('detalhamento', () => {
     );
     expect(r.passos.map(descreverPasso)).toEqual([
       'P2: sem nota, fica fora do cálculo',
-      'Lista 1 (3/10) descartada: 1ª das 1 menores notas',
+      'Lista 1 (3/10) descartada: é a menor nota',
       'Lista 2: (8/10) × (1/3) = 0,2667',
       'P1: (7,5/10) × (2/3) = 0,5',
       'Média: 7,6667 (escala 10)',
+    ]);
+  });
+
+  it('com mais de uma descartada, diz a posição de cada uma', () => {
+    const r = calcularMedia(
+      disciplina(
+        [
+          av('Lista 1', 3, { tipo: 'Atividade' }),
+          av('Lista 2', 8, { tipo: 'Atividade' }),
+          av('Lista 3', 5, { tipo: 'Atividade' }),
+        ],
+        { tipo: 'ponderada', descartarMenores: { quantidade: 2, tipos: ['Atividade'] } },
+      ),
+    );
+    expect(r.passos.map(descreverPasso).filter((t) => t.includes('descartada'))).toEqual([
+      'Lista 1 (3/10) descartada: 1ª das 2 menores notas',
+      'Lista 3 (5/10) descartada: 2ª das 2 menores notas',
     ]);
   });
 });

@@ -2,7 +2,12 @@
  * Funções puras que transformam o que a pessoa digita e o que o motor devolve
  * em dados e textos para a tela. Ficam fora dos componentes para ter teste.
  */
-import { formatarNumero, type ResultadoNotaNecessaria, type Situacao } from '@gerenciador/motor-notas';
+import {
+  formatarNumero,
+  type MotivoSemMedia,
+  type ResultadoNotaNecessaria,
+  type Situacao,
+} from '@gerenciador/motor-notas';
 
 export type NotaDigitada =
   | { readonly tipo: 'vazia' }
@@ -72,4 +77,55 @@ export function textoNotaNecessaria(resultado: ResultadoNotaNecessaria, alvoId: 
     case 'indefinida':
       return 'Lance alguma nota para ver quanto falta.';
   }
+}
+
+/** "4 créditos-aula", "4 créditos-aula e 2 créditos-trabalho" ou "Sem créditos". */
+export function textoDosCreditos(creditos: { readonly aula: number; readonly trabalho: number }): string {
+  const partes: string[] = [];
+  if (creditos.aula > 0) partes.push(`${creditos.aula} ${creditos.aula === 1 ? 'crédito-aula' : 'créditos-aula'}`);
+  if (creditos.trabalho > 0) {
+    partes.push(`${creditos.trabalho} ${creditos.trabalho === 1 ? 'crédito-trabalho' : 'créditos-trabalho'}`);
+  }
+  return partes.length === 0 ? 'Sem créditos' : partes.join(' e ');
+}
+
+/** Por que ainda não há média, dito de um jeito que aponta o próximo passo. */
+export function textoDoMotivo(motivo: MotivoSemMedia | undefined, erroDaFormula?: string): string {
+  switch (motivo) {
+    case 'sem_avaliacoes_com_nota':
+      return 'Lance alguma nota para ver a média.';
+    case 'soma_dos_pesos_zero':
+      return 'Os pesos das avaliações com nota somam zero.';
+    case 'erro_na_formula':
+      return erroDaFormula ? `A fórmula tem um problema: ${erroDaFormula}` : 'A fórmula tem um problema.';
+    case 'sem_componentes':
+      return 'Adicione as partes da disciplina para ver a média.';
+    case 'componentes_incompletos':
+      return 'A média aparece quando todas as partes tiverem nota.';
+    case 'gerais_sem_nota':
+      return 'A média aparece quando as avaliações gerais tiverem nota.';
+    case 'criterio_invalido':
+      return 'O critério tem um valor inválido. Confira a aba Critério.';
+    case undefined:
+      return 'Sem média ainda.';
+  }
+}
+
+/** "1 avaliação sem nota", "3 avaliações sem nota" ou "Todas as notas lançadas". */
+export function textoDasSemNota(quantidade: number, total: number): string {
+  if (total === 0) return 'Nenhuma avaliação ainda';
+  if (quantidade === 0) return 'Todas as notas lançadas';
+  return quantidade === 1 ? '1 avaliação sem nota' : `${quantidade} avaliações sem nota`;
+}
+
+/** Detalhes de uma avaliação: "Prova · peso 3", com "vale 20" quando a nota máxima é outra. */
+export function detalhesDaAvaliacao(
+  avaliacao: { readonly tipo: string; readonly peso: number; readonly notaMaxima?: number | undefined },
+  escala: number,
+): string {
+  const partes = [avaliacao.tipo, `peso ${formatarNumero(avaliacao.peso)}`];
+  if (avaliacao.notaMaxima !== undefined && avaliacao.notaMaxima !== escala) {
+    partes.push(`vale ${formatarNumero(avaliacao.notaMaxima)}`);
+  }
+  return partes.join(' · ');
 }

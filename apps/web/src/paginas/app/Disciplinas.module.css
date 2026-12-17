@@ -1,0 +1,39 @@
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.semestre {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  padding-top: 0.5rem;
+}
+
+.cabecalho {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.titulos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.resumo {
+  font-size: 0.9375rem;
+  color: var(--tinta-suave);
+}
+
+.vazio {
+  padding: 1rem 1.125rem;
+  border: 1.5px dashed var(--borda-campo);
+  border-radius: var(--raio-grande);
+  color: var(--tinta-suave);
+}

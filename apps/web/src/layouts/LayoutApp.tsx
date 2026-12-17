@@ -1,5 +1,6 @@
 import { Link, Outlet } from '@tanstack/react-router';
 import { BookOpen, Ellipsis, House, type LucideIcon, SlidersHorizontal } from 'lucide-react';
+import { ProvedorDoBancoLocal } from '../dados/BancoLocal.tsx';
 import { Logo } from '../ui/index.ts';
 import estilos from './LayoutApp.module.css';
 
@@ -38,9 +39,13 @@ export function LayoutApp() {
       </nav>
 
       <div className={estilos.area}>
-        <p className={estilos.previa}>Prévia: o app ainda está em construção e nada do que aparece aqui é salvo.</p>
+        <p className={estilos.previa}>
+          Prévia em construção: o que você cria aqui fica só neste navegador, sem conta e sem cópia na nuvem.
+        </p>
         <main id="conteudo" tabIndex={-1} className={estilos.conteudo}>
-          <Outlet />
+          <ProvedorDoBancoLocal>
+            <Outlet />
+          </ProvedorDoBancoLocal>
         </main>
       </div>
     </div>

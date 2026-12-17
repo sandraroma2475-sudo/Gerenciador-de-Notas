@@ -1,0 +1,92 @@
+.aba {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.secao {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cabecalho {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.titulo {
+  font-size: 1.375rem;
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-grande);
+  background: var(--superficie);
+  list-style: none;
+}
+
+/* Cada avaliação é uma linha do caderno: nome à esquerda, nota à direita. */
+.linha {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.625rem 0.25rem 0.625rem 0.875rem;
+}
+
+.linha + .linha {
+  border-top: 1px solid var(--linha);
+}
+
+/* Lugares fixos na grade: o campo de nota põe as mensagens dele na linha de baixo. */
+.linha > button:last-child {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.info {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.nome {
+  font-weight: 700;
+  overflow-wrap: break-word;
+}
+
+.linha[data-fora] .nome {
+  text-decoration: line-through;
+}
+
+.detalhes {
+  font-size: 0.875rem;
+  color: var(--tinta-suave);
+}
+
+.marcador {
+  margin-top: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  background: var(--indefinido-fundo);
+  color: var(--indefinido-tinta);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.vazio {
+  padding: 1rem 1.125rem;
+  border: 1.5px dashed var(--borda-campo);
+  border-radius: var(--raio-grande);
+  color: var(--tinta-suave);
+}

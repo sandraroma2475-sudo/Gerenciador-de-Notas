@@ -1,0 +1,31 @@
+.grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.caixa {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: var(--alvo-toque);
+  cursor: pointer;
+}
+
+.marcador {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--tinta);
+}
+
+.rotulo {
+  font-weight: 600;
+}
+
+.dica {
+  padding-left: 2rem;
+  font-size: 0.875rem;
+  color: var(--tinta-suave);
+}

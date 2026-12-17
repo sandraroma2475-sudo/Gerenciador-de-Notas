@@ -24,6 +24,7 @@ muda, um ADR novo a substitui e o antigo ganha o status "substituída por NNNN".
 | [0016](0016-sincronizacao-por-registro.md)    | Sincronização por registro, com versão e cursor                             | Aceita |
 | [0017](0017-contas-sessoes-e-email.md)        | Contas e sessões: detalhes de segurança e e-mail pelo Gmail do projeto      | Aceita |
 | [0018](0018-implantacao-vercel-e-supabase.md) | Implantação: um projeto na Vercel com dois serviços e Supabase em São Paulo | Aceita |
+| [0019](0019-edicao-no-aparelho.md)            | Edição no aparelho: transações, desfazer e rascunho do critério             | Aceita |
 
 Modelo para um ADR novo: copie qualquer um deles e mantenha as seções
 Contexto, Decisão, Alternativas descartadas e Consequências.

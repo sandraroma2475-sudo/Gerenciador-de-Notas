@@ -75,8 +75,11 @@ Outras mudanças de comportamento, sem efeito nos dados migrados:
 
 - Presença mínima de 70% (Resolução USP 3745/1990) e como a aula dupla conta.
 - Se e como os professores arredondam a média final.
-- Quais créditos (aula, trabalho ou os dois) entram na média ponderada, e se a
-  média "limpa" do Júpiter exclui reprovações.
+- Créditos da média ponderada: a autora informou (17/12/2026) que créditos-aula
+  e créditos-trabalho não se somam, e o app pesa só pelos créditos-aula (ADR
+  0019). Falta conferir num histórico real do Júpiter, ver como entram
+  disciplinas só com créditos-trabalho (TCC, estágio) e se a média "limpa"
+  exclui reprovações.
 
 ## Alternativas descartadas
 
